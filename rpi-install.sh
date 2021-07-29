@@ -25,7 +25,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.'
 echo ''
-echo -e "\033[1;31mVERSION: 2020-06-30\033[0m"
+echo -e "\033[1;31mVERSION: 2020-07-29\033[0m"
 echo ''
 echo 'Installation will continue in 3 seconds...'
 echo ''
@@ -83,6 +83,17 @@ echo "# stopp searching for SD-Card after boot" >> /boot/config.txt
 echo "dtoverlay=sdtweak,poll_once" >> /boot/config.txt
 echo ""
 echo ""
+
+# add NTP updateadress
+ntpdate -u de.pool.ntp.org
+
+# Einstellen der Zeitzone und Zeitsynchronisierung per Internet: Berlin
+sudo timedatectl set-timezone Europe/Berlin
+sudo timedatectl set-ntp true
+
+# Hostname setzen
+sudo hostnamectl set-hostname unifipi
+
 # SSH
 echo 'SSH connection'
 echo "========================"
