@@ -25,9 +25,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.'
 echo ''
-echo -e "\033[1;31mVERSION: 2019-08-01\033[0m"
+echo -e "\033[1;31mVERSION: 2020-07-29\033[0m"
 echo ''
 echo 'Installation will continue in 3 seconds...'
+echo ''
 sleep 3
 
 #Prerequisites
@@ -80,6 +81,38 @@ echo "========================"
 echo "" >> /boot/config.txt
 echo "# stopp searching for SD-Card after boot" >> /boot/config.txt
 echo "dtoverlay=sdtweak,poll_once" >> /boot/config.txt
+echo ""
+echo ""
+
+# add NTP updateadress
+ntpdate -u de.pool.ntp.org
+
+# Einstellen der Zeitzone und Zeitsynchronisierung per Internet: Berlin
+sudo timedatectl set-timezone Europe/Berlin
+sudo timedatectl set-ntp true
+
+# Hostname setzen
+sudo hostnamectl set-hostname unifipi
+
+# SSH
+echo 'SSH connection'
+echo "========================"
+echo 'SSH service is not running by default, you have to enable it'
+echo -n 'Do you want to activate SSH permanently [Y/n] '
+read disablesshdecision
+
+if [[ $disablesshdecision =~ (Y|y) ]]
+  then
+sudo systemctl enable ssh.service
+sudo systemctl start ssh.service
+elif [[ $disablesshdecision =~ (n) ]]
+  then
+sudo systemctl stop ssh.service
+sudo systemctl disable ssh.service
+sudo rm /boot/ssh
+else
+    echo 'Invalid input!'
+fi
 
 # add NTP updateadress
 ntpdate -u de.pool.ntp.org
@@ -245,7 +278,7 @@ read logrotationdecision
 if [[ $logrotationdecision =~ (Y|y) ]]
   then
 sudo apt install logrotate -y
-sudo bash -c 'cat &gt;&gt; /etc/logrotate.d/unifi &lt;&lt; EOF
+sudo bash -c 'cat >> /etc/logrotate.d/unifi << EOF
 /var/log/unifi/*.log {
     rotate 20
     daily
