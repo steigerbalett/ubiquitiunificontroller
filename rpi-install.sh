@@ -25,7 +25,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.'
 echo ''
-echo -e "\033[1;31mVERSION: 2020-07-29\033[0m"
+echo -e "\033[1;31mVERSION: 2021-07-29\033[0m"
 echo ''
 echo 'Installation will continue in 3 seconds...'
 echo ''
@@ -113,6 +113,16 @@ sudo rm /boot/ssh
 else
     echo 'Invalid input!'
 fi
+
+# add NTP updateadress
+ntpdate -u de.pool.ntp.org
+
+# Einstellen der Zeitzone und Zeitsynchronisierung per Internet: Berlin
+sudo timedatectl set-timezone Europe/Berlin
+sudo timedatectl set-ntp true
+
+# Hostname setzen
+sudo hostnamectl set-hostname unifipi
 
 #Checking Memory Requirements
 echo ""
@@ -317,6 +327,31 @@ if [[ $fail2bandecision =~ (Y|y) ]]
   then
 sudo apt install fail2ban -y
 elif [[ $fail2bandecision =~ (n) ]]
+  then
+    echo 'No modifications was made'
+else
+    echo 'Invalid input!'
+fi
+
+echo 'Step 9: Optional service'
+echo 'Installation of optional service: UPnP'
+echo -n 'Do you want to enable UPnP [Y/n] '
+read upnpdecision
+
+if [[ $upnpdecision =~ (Y|y) ]]
+  then
+sudo apt install miniupnpc -y
+
+#MiniUPNP Settings
+echo "sudo upnpc -r 3478 udp" | sudo tee -a /home/miniupnp.sh
+echo "sudo upnpc -r 6789 tcp" | sudo tee -a /home/miniupnp.sh
+echo "sudo upnpc -r 8080 tcp" | sudo tee -a /home/miniupnp.sh
+echo "sudo upnpc -r 8443 tcp" | sudo tee -a /home/miniupnp.sh
+echo "sudo upnpc -r 8880 tcp" | sudo tee -a /home/miniupnp.sh
+echo "sudo upnpc -r 8843 tcp" | sudo tee -a /home/miniupnp.sh
+sudo bash /home/miniupnp.sh
+
+elif [[ $upnpdecision =~ (n) ]]
   then
     echo 'No modifications was made'
 else
