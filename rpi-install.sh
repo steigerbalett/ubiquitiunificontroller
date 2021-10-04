@@ -25,7 +25,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.'
 echo ''
-echo -e "\033[1;31mVERSION: 2021-07-29\033[0m"
+echo -e "\033[1;31mVERSION: 2021-10-04\033[0m"
 echo ''
 echo 'Installation will continue in 3 seconds...'
 echo ''
@@ -92,7 +92,7 @@ sudo timedatectl set-timezone Europe/Berlin
 sudo timedatectl set-ntp true
 
 # Hostname setzen
-sudo hostnamectl set-hostname unifipi
+sudo hostnamectl set-hostname unifi
 
 # SSH
 echo 'SSH connection'
