@@ -25,7 +25,23 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.'
 echo ''
-echo -e "\033[1;31mVERSION: 2020-07-29\033[0m"
+echo -e "\033[1;31mVERSION: 2021-01-20\033[0m"
+echo ''
+echo '
+██╗░░░██╗██████╗░██╗░██████╗░██╗░░░██╗██╗████████╗██╗
+██║░░░██║██╔══██╗██║██╔═══██╗██║░░░██║██║╚══██╔══╝██║
+██║░░░██║██████╦╝██║██║██╗██║██║░░░██║██║░░░██║░░░██║
+██║░░░██║██╔══██╗██║╚██████╔╝██║░░░██║██║░░░██║░░░██║
+╚██████╔╝██████╦╝██║░╚═██╔═╝░╚██████╔╝██║░░░██║░░░██║
+░╚═════╝░╚═════╝░╚═╝░░░╚═╝░░░░╚═════╝░╚═╝░░░╚═╝░░░╚═╝
+
+░█████╗░░█████╗░███╗░░██╗████████╗██████╗░░█████╗░██╗░░░░░██╗░░░░░███████╗██████╗░
+██╔══██╗██╔══██╗████╗░██║╚══██╔══╝██╔══██╗██╔══██╗██║░░░░░██║░░░░░██╔════╝██╔══██╗
+██║░░╚═╝██║░░██║██╔██╗██║░░░██║░░░██████╔╝██║░░██║██║░░░░░██║░░░░░█████╗░░██████╔╝
+██║░░██╗██║░░██║██║╚████║░░░██║░░░██╔══██╗██║░░██║██║░░░░░██║░░░░░██╔══╝░░██╔══██╗
+╚█████╔╝╚█████╔╝██║░╚███║░░░██║░░░██║░░██║╚█████╔╝███████╗███████╗███████╗██║░░██║
+░╚════╝░░╚════╝░╚═╝░░╚══╝░░░╚═╝░░░╚═╝░░╚═╝░╚════╝░╚══════╝╚══════╝╚══════╝╚═╝░░╚═╝
+'
 echo ''
 echo 'Installation will continue in 3 seconds...'
 echo ''
@@ -126,9 +142,9 @@ sudo hostnamectl set-hostname unifipi
 
 #Checking Memory Requirements
 echo ""
-echo 'Step 1: Checking minimum system memory requirements...'
-memtotal=$(cat /proc/meminfo | grep MemTotal | grep -o '[0-9]*')
-swaptotal=$(cat /proc/meminfo | grep SwapTotal | grep -o '[0-9]*')
+echo "Step 1: Checking minimum system memory requirements..."
+memtotal=$(cat /proc/meminfo | grep MemTotal | grep -o "[0-9]*")
+swaptotal=$(cat /proc/meminfo | grep SwapTotal | grep -o "[0-9]*")
 echo Your total system memory is $memtotal
 echo Your total system swap is $swaptotal
 totalmem=$(($memtotal + $swaptotal))
@@ -137,18 +153,18 @@ echo Your effective total system memory is $totalmem
 if [[ $totalmem -lt 900000 ]]
   then
     echo You have insufficient memory to install Ubiquiti UniFi Controller, minimum 1 GB
-    echo -n 'Do you want to create a 1 G swap file? [Y/n] '
+    echo -n "Do you want to create a 1 G swap file? [Y/n]"
     read swapfiledecision
       if [[ $swapfiledecision =~ (Y|y) ]]
         then
-          echo 'Creating 1 G swap file...'
+          echo "Creating 1 G swap file..."
             sudo fallocate -l 1G /swapfile
             sudo chmod 600 /swapfile
             sudo mkswap /swapfile
             sudo swapon /swapfile
             sudo cp /etc/fstab /etc/fstab.bak
             echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab > /dev/null
-          echo '1 G swap file successfully created!'
+          echo "1 G swap file successfully created!"
       elif [[ $swapfiledecision =~ (n) ]]
         then
           echo No swap file was created!
