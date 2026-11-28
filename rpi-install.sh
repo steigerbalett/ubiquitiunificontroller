@@ -304,10 +304,10 @@ read webmindecision
 
 if [[ $webmindecision =~ (Y|y) ]]
   then
-echo 'deb https://download.webmin.com/download/repository sarge contrib' | sudo tee /etc/apt/sources.list.d/100-webmin.list
-cd ../root
-wget http://www.webmin.com/jcameron-key.asc
-sudo apt-key add jcameron-key.asc 
+# Webmin repository with the official setup script over https (signing key via https, signed-by)
+wget -q -O /tmp/webmin-setup-repo.sh https://raw.githubusercontent.com/webmin/webmin/master/webmin-setup-repo.sh
+sudo sh /tmp/webmin-setup-repo.sh --force
+rm -f /tmp/webmin-setup-repo.sh
 sudo apt update
 sudo apt install webmin -y
 elif [[ $webmindecision =~ (n) ]]
